@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedShelf — Smart Home Health Hub</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-mark">✚</div>
+
+            <div>
+                <h1>MedShelf</h1>
+                <p>HOME HEALTH HUB</p>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="main-nav">
+
+            <button class="nav-item active" data-page="dashboard">
+                <span class="nav-icon">⌂</span>
+                Dashboard
+            </button>
+
+            <button class="nav-item" data-page="medicines">
+                <span class="nav-icon">▤</span>
+                Medicine cabinet
+                <span class="nav-count" id="navMedicineCount">0</span>
+            </button>
+
+            <button class="nav-item" data-page="expiry">
+                <span class="nav-icon">◷</span>
+                Expiry tracker
+            </button>
+
+            <button class="nav-item" data-page="family">
+                <span class="nav-icon">♧</span>
+                Family profiles
+            </button>
+
+            <button class="nav-item" data-page="shopping">
+                <span class="nav-icon">🛒</span>
+                Smart shopping
+            </button>
+
+            <button class="nav-item" data-page="analytics">
+                <span class="nav-icon">▥</span>
+                Analytics
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-tip">
+                <div class="tip-icon">✦</div>
+                <strong>Stay organized</strong>
+                <p>Keep your household medicine cabinet up to date.</p>
+            </div>
+
+            <button class="nav-item" id="exportBtn">
+                <span class="nav-icon">⇩</span>
+                Export inventory
+            </button>
+
+            <button class="nav-item" id="themeBtn">
+                <span class="nav-icon">◐</span>
+                <span id="themeText">Dark mode</span>
+            </button>
+
+            <div class="user-profile">
+                <div class="avatar">S</div>
+
+                <div>
+                    <strong>Home</strong>
+                    <small>Household workspace</small>
+                </div>
+
+                <span class="profile-dots">•••</span>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-area">
+
+        <header class="topbar">
+
+            <button class="mobile-menu" id="mobileMenu">☰</button>
+
+            <div class="breadcrumbs">
+                <span>Workspace</span>
+                <b>/</b>
+                <strong id="pageCrumb">Dashboard</strong>
+            </div>
+
+            <div class="top-actions">
+
+                <div class="search-wrap">
+                    <span>⌕</span>
+                    <input
+                        id="globalSearch"
+                        type="search"
+                        placeholder="Search medicines..."
+                    >
+                </div>
+
+                <button class="icon-btn notification-btn" id="notificationBtn">
+                    ♧
+                    <span class="notification-dot" id="notificationDot"></span>
+                </button>
+
+                <button class="add-button" id="addMedicineBtn">
+                    <span>＋</span>
+                    Add medicine
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="page-content" id="pageContent">
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- ADD / EDIT MEDICINE MODAL -->
+<div class="modal-backdrop" id="modalBackdrop">
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <div>
+                <h2 id="modalTitle">Add medicine</h2>
+                <p>Keep your household inventory updated.</p>
+            </div>
+
+            <button class="icon-btn close-modal" id="closeModal">×</button>
+
+        </div>
+
+        <form id="medicineForm">
+
+            <input type="hidden" id="medicineId">
+
+            <div class="form-grid">
+
+                <label class="full">
+                    Medicine name
+                    <input
+                        id="medName"
+                        required
+                        placeholder="e.g. Paracetamol"
+                    >
+                </label>
+
+                <label>
+                    Category
+                    <select id="medCategory">
+                        <option>Tablets</option>
+                        <option>Capsules</option>
+                        <option>Syrup</option>
+                        <option>First aid</option>
+                        <option>Supplements</option>
+                        <option>Other</option>
+                    </select>
+                </label>
+
+                <label>
+                    Quantity
+                    <input
+                        id="medQuantity"
+                        type="number"
+                        min="0"
+                        required
+                        placeholder="0"
+                    >
+                </label>
+
+                <label>
+                    Minimum stock
+                    <input
+                        id="medMinimum"
+                        type="number"
+                        min="0"
+                        value="3"
+                    >
+                </label>
+
+                <label>
+                    Expiry date
+                    <input
+                        id="medExpiry"
+                        type="date"
+                        required
+                    >
+                </label>
+
+                <label>
+                    For family member
+                    <select id="medOwner"></select>
+                </label>
+
+                <label>
+                    Storage location
+                    <input
+                        id="medLocation"
+                        placeholder="e.g. First aid box"
+                    >
+                </label>
+
+                <label class="full">
+                    Notes
+                    <textarea
+                        id="medNotes"
+                        rows="2"
+                        placeholder="Optional notes"
+                    ></textarea>
+                </label>
+
+            </div>
+
+            <div class="form-footer">
+
+                <button type="button" class="secondary-btn" id="cancelModal">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-btn">
+                    Save medicine
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- NOTIFICATION PANEL -->
+<div class="notification-panel" id="notificationPanel">
+
+    <div class="panel-head">
+
+        <div>
+            <h3>Notifications</h3>
+            <p>Your cabinet updates</p>
+        </div>
+
+        <button class="icon-btn" id="closeNotifications">×</button>
+
+    </div>
+
+    <div id="notificationList"></div>
+
+</div>
+
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
